@@ -4,7 +4,7 @@
 
 [Paper](Forbidden_Words.pdf) · [LaTeX source](Forbidden_Words.tex) · [Exhaustive finite checks](check_words.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## De Valk's conjecture
 
