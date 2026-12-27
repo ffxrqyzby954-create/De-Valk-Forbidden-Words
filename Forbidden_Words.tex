@@ -1,0 +1,323 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{pdftitle={Shortest forbidden words in binary two-block factors},pdfauthor={Zhouding Liu}}
+\title[Shortest forbidden words]{Shortest forbidden words in binary two-block factors}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60G10, 60G07. Secondary 05C20, 15A03, 37A50}
+\keywords{One-dependence, two-block factor, zero-cylinder, forbidden word,
+threshold graph, Hilbert space representation}
+\begin{document}
+\begin{abstract}
+De Valk conjectured that a shortest forbidden word of a
+one-dependent binary process must be constant or equal to
+$101$ or $010$. We classify the possibilities for two-block
+factors of iid variables. Up to interchanging letters, the
+list consists of constant words, $(10)^{s-1}1$ and $1^k01^k$.
+Every entry occurs. A forbidden alternating word of the stated
+length forces a threshold rule on $s$ ordered classes.
+For any one-dependent binary process with one of these shortest
+forbidden words, we determine its minimal representation dimension.
+\end{abstract}
+\maketitle
+
+\section{Two families of counterexamples}
+
+Take iid uniform variables $Y_i$ on $\{1,2,3\}$ and put
+\[
+              X_i=\ind\{Y_i+Y_{i+1}\le3\}.
+\]
+The word $10101$ is impossible. Indeed a pair of consecutive
+edges marked $10$ strictly increases the vertex label over two
+steps. Two such increases leave no room for a last edge marked
+one. All shorter words have positive probability, as we will
+see below.
+
+For a stationary binary process write $[w]$ for the probability
+of a word $w$. A \emph{shortest forbidden word}, or minimal
+zero-cylinder, has probability zero while every word of smaller
+length has positive probability. One-dependence means that the
+past through time $i$ is independent of the future from time
+$i+2$. It holds for any two-block factor
+$X_i=f(Y_i,Y_{i+1})$ of iid variables. De Valk
+\cite[Question 15, p.~22, and p.~155, item 2]{V} conjectured
+that the constant words and $101,010$ exhaust the possibilities
+under one-dependence. The conjecture is also recorded in
+\cite[Chapter 7, \S7]{PP}.
+
+\begin{theorem}\label{thm:list}
+For binary two-block factors the complete list of shortest
+forbidden words, up to exchange of the letters, is
+\[
+  1^n\quad(n\ge1),\qquad (10)^{s-1}1\quad(s\ge2),\qquad
+                    1^k01^k\quad(k\ge1).
+\]
+All of them occur. If $(10)^{s-1}1$ is shortest forbidden, then
+up to null sets the input space splits into $s$ classes of
+positive measure, numbered so that
+\[
+                    f(x,y)=1\quad\Longleftrightarrow\quad
+                        i(x)+i(y)\le s ,
+\]
+where $i(x)$ is the class of $x$. Conversely any positive
+class masses work.
+\end{theorem}
+
+The two mixed families meet at $101$. Already at length five
+the words $10101$ and $11011$ give different counterexamples.
+They are palindromes, as is every word in the theorem. The
+classification for all one-dependent binary processes, including
+the separate question of symmetry raised in \cite[p.~146]{V},
+is left open.
+
+\section{Where long runs can occur}
+
+Regard the input variables as vertices with common probability
+law $\mu$. The directed edge from $x$ to $y$ has color $f(x,y)$.
+A path with a prescribed word of colors is possible if its
+probability under independent sampling of its vertices is
+positive. Its set of ends consists of the last vertices for
+which the integral over the preceding vertices is positive.
+Define the set of starts similarly. For the empty word both
+sets are the whole space. All set assertions below are modulo
+null sets. In particular, a statement that all edges in a
+rectangle have one color is with respect to product measure.
+
+For words $u,v$, the word $uav$ is impossible precisely when
+the rectangle from the ends of $u$ to the starts of $v$ has
+no edges of color $a$ almost everywhere. This follows by
+integrating the indicator of the middle color against the two
+path integrals. We use this observation also on subsets of
+positive measure with their normalized restrictions of $\mu$.
+
+Let $w$ be a mixed shortest forbidden word starting with one.
+Its last letter must be one. Otherwise the starts of $w$ with
+the first letter removed have only incoming zeros, while the
+ends of $w$ with the last letter removed have only outgoing
+ones. These two positive-measure sets give conflicting colors
+on their rectangle.
+
+Write $w=1^k0v$ and let $l$ be the length of its final run of
+ones. Denote by $I_r,O_r$ the ends and starts of $1^r$. Both
+sequences of sets are decreasing. Put $C=I_k$ and let $Z$ be
+the starts of $v$. All edges from $C$ to $Z$ are ones, so
+$Z\subset I_{k+1}\subset C$. Since $Z$ has positive measure
+and all its internal edges are ones, $C\subset O_r$ for every
+$r$. Reading the graph backwards gives $O_l\subset I_r$ for
+every $r$. In particular $C=O_l$. The sets $I_r$ have
+stabilized at $C$ from $k$ onwards, and the $O_r$ from $l$
+onwards.
+
+Put $D=C^c$. All edges crossing between $C$ and $D$ in either
+direction are zeros. Indeed a one leaving $C$ would extend a
+run of $k$ ones, and a one entering $C$ would extend a run of
+$l$ ones backwards. Also $I_{k-1}$ strictly contains $C$, since
+otherwise $1^{k-1}0v$ would already be impossible. Thus in $D$
+the longest run of ones has length $k-1$, and the reversed
+argument gives $l=k$. This includes $k=1$, when $D$ has
+positive measure and only zero edges.
+
+\begin{lemma}\label{lem:short}
+Every internal run between successive zeros of $w$ has length
+at least $k$, counting adjacent zeros as a run of length zero.
+\end{lemma}
+\begin{proof}
+Inside $D$ every word whose runs of ones have length less
+than $k$ is possible. To see this, assign a vertex of $D$ the
+largest $j$ with $x\in I_j$. A one edge in $D$ strictly
+increases this level. A path of $k-1$ ones in $D$ therefore
+visits the levels $0,1,\ldots,k-1$ in order. For a run of
+length $r<k$ use the first $r$ edges of such a path, a set of
+positive measure. This includes $r=0$, when we use a single
+vertex of level zero. These choices can be joined independently
+by zeros since every edge back to level zero has color zero.
+
+If some internal runs are short, take a maximal consecutive
+group of them. The part from the first separating zero to the
+last has the form
+\[
+             0\,1^{r_1}0\cdots 0\,1^{r_j}0 ,
+                  \qquad j\ge1,\quad r_i<k ,
+\]
+with a single zero between successive runs. The prefix before
+this part ends with at least $k$ ones and the suffix after it
+starts with at least $k$ ones. Each is possible by minimality,
+and the two facing vertices must be in $C$. The interior
+between the outer two zeros is possible in $D$ by the preceding
+paragraph. The crossing edges give the two zeros, a contradiction.
+\end{proof}
+
+\section{The part between the outer runs}
+
+Write $w=1^k u1^k$. By Lemma~\ref{lem:short}, every path for
+$w$ would be entirely in $C$. Every vertex in $C$ admits paths
+of $k$ ones into and out of it. Thus $u$ is impossible in $C$.
+If $u$ is a single zero then $C$ has only one edges, and we
+have obtained the third family of the theorem.
+
+Suppose $u$ contains at least two zeros. In $C$ the word $u$
+without its last zero is possible, by taking the corresponding
+proper prefix of $w$. Indeed all the runs of that prefix have
+length at least $k$. The set $U$ of ends of this shortened
+$u$ in $C$ has positive measure and only one edges to $C$.
+It also has only one edges coming from $C$. For if zero edges
+from $C$ to $U$ had positive measure, we could take independent
+copies of such edges for successive zeros of $u$. Each prescribed
+run of ones between them has length at least one. It can be
+realized by staying in $U$ for all but the last step, then
+going to the start of the next zero edge. This would realize $u$.
+
+It follows that any two independent vertices of $C$ can almost
+surely be joined by a run of any prescribed length at least two
+with positive conditional probability, by taking the intermediate
+vertices in $U$. If an internal run of $w$ had length at least
+two, remove it and take the prefix and suffix on its two sides.
+Each occurs in $C$. For the prefix ending in a zero, append
+$k$ ones from the removed run, which is possible by
+Lemma~\ref{lem:short}. The extended prefix is still proper, and all its
+runs have length at least $k$. The same reasoning in reverse
+applies to the suffix. Joining the two parts through $U$ gives
+the forbidden word. Hence every internal run has length one,
+which also forces $k=1$. This proves the necessity of the list.
+
+\section{Threshold rules and realizations}
+
+Assume $(10)^{s-1}1$ is shortest forbidden. For a vertex $x$
+let $L_a(x)$ be the largest length of a possible alternating
+path starting there with color $a$, and zero if there is none.
+The lengths are essentially bounded, since any sufficiently
+long alternating path contains the forbidden word. For almost
+every pair $(x,y)$,
+\[
+ f(x,y)=1\ \Longrightarrow\ L_1(x)>L_0(y),\qquad
+ f(x,y)=0\ \Longrightarrow\ L_0(x)>L_1(y).
+\]
+Indeed for each possible continuation length the exceptional
+edges permitting that continuation from $y$ but admitting no
+such extension from $x$ have measure zero by integration.
+Applying the two implications in reverse order of the vertices
+shows $f(x,y)=f(y,x)$ almost everywhere. Consequently
+$f(x,y)=1$ exactly when $L_1(x)>L_0(y)$.
+
+Group vertices by their values of $L_1$ of positive measure,
+in decreasing order. Rows are identical within a class. By
+symmetry columns are also identical there. Different classes
+have distinct rows, since the row determines the possible
+alternating lengths starting with one. The sets of classes
+receiving a one are therefore strictly nested initial segments.
+The last row is empty, since a possible prefix before the final
+one of the forbidden word forces the next edge to be zero.
+If there are $q$ classes, no row can be full by symmetry, so
+the row lengths are exactly $q-1,q-2,\ldots,0$.
+
+For this rule, after reading a one the possible ends form an
+initial segment, and after a zero they form a final segment.
+Starting with all $q$ labels, a one sends a final segment of
+size $j$ to an initial segment of size $j-1$, while a zero sends
+a nonempty initial segment of size $j$ to a final segment of
+size $j$. Repeating a one on a nonempty initial segment restores
+size $q-1$, and repeating a zero on a nonempty final segment
+restores size $q$. These transitions give shortest forbidden
+length $2q-1$, realized by $(10)^{q-1}1$. Thus $q=s$.
+
+For $1^k01^k$ take a singleton $C$ with a one loop and a set
+$D$ of $k$ ordered labels on which ones are strict descents.
+All crossing edges are zeros. Use positive masses for every
+label. Runs of $k$ ones force $C$, so the proposed word is
+impossible. Every shorter word has at most one run of length
+at least $k$. Realize that run in $C$ and all other runs in
+$D$, using the crossing zeros on either side when present.
+Words with only short runs are possible in $D$ by the level
+argument in Lemma~\ref{lem:short}. Finally strict descents on
+$n$ ordered labels alone give shortest forbidden word $1^n$.
+
+\section{Dimensions without the block assumption}
+
+\begin{theorem}\label{thm:rank}
+For any stationary one-dependent binary process the following
+table gives the minimal Hilbert space dimension in the sense of \cite{HSR} if the indicated
+word is shortest forbidden.
+\[
+\begin{array}{c|ccc}
+ \text{word}&1^n&(10)^{s-1}1&1^k01^k\\ \hline
+ \text{dimension}&n&s&k+1
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+For each word $y$ form the column $r_y=([xy])_x$ indexed by
+all words, including the empty word. On their real span let
+$A r_y=r_{0y}$ and $B r_y=r_{1y}$. These are well-defined
+since prepending a letter selects rows of the original column.
+Writing $v=r_{\varnothing}$ and $e$ for evaluation at the empty
+word gives $A+B=ve$ by one-dependence. Thus $v$ is cyclic for
+$B$, since all columns are in the span of $B^jv$. A word has
+probability zero precisely when its operator product is zero,
+by considering all extensions. A zero product of length $n$
+applied to $v$ expresses $B^nv$ in lower powers by expanding
+$A=ve-B$. The dimension $d$ is therefore finite. It is minimal
+since the word matrix factors through any representing space.
+Conversely these operators give a representation in dimension
+$d$ by taking an inner product making $v$ a unit vector
+orthogonal to $\ker e$.
+
+For $1^n$ the nilpotency index of $B$ is $n$, proving $d=n$.
+For a mixed word starting and ending in one, $B$ is singular
+by minimality. Cyclicity gives $\operatorname{rank}B=d-1$
+and $v\notin\operatorname{im}B$. Also $A$ is invertible.
+Indeed $Ax=0$ implies $Bx=vex$ and hence $ex=0$ and $Bx=0$.
+Then every row of the column $x$ vanishes.
+
+For the alternating word, $(BA)^s=0$ and $(BA)^{s-1}\ne0$.
+Since $BA$ has nullity one it has a single nilpotent block,
+giving $d=s$. Finally $B^k A B^k=0$ gives
+\[
+             B^{2k+1}=B^k v e B^k .
+\]
+The right hand side has rank one since $[1^k]>0$. Applying to
+$v$ and using cyclicity gives $B^k(B^{k+1}-[1^k]I)=0$.
+The nilpotent part of $B$ therefore has index at most $k$, and
+the invertible part has dimension one. The index is at least
+$k$ since $B^{k-1}AB^k\ne0$ while $B^kAB^k=0$. Cyclicity
+gives a single block at zero, so $d=k+1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{HSR}
+V. de Valk (1993).
+\href{https://doi.org/10.1214/aop/1176989130}{Hilbert space
+representations of $m$-dependent processes}.
+\emph{Ann. Probab.} \textbf{21}, 1550--1570.
+\bibitem{V}
+V. de Valk (1994).
+\href{https://ir.cwi.nl/pub/13206/13206D.pdf}{One-dependent
+processes: two-block-factors and non-two-block-factors}.
+CWI Tracts, Amsterdam.
+\bibitem{PP}
+A. Polishchuk and L. Positselski (2005).
+\href{https://doi.org/10.1090/ulect/037/07}{Hilbert series of
+Koszul algebras and one-dependent processes}.
+In \emph{Quadratic Algebras}, University Lecture Series
+\textbf{37}, 133--152. American Mathematical Society.
+\end{thebibliography}
+\end{document}
